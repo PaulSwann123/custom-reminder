@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CustomReminder.Views.RemindersPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:CustomReminder.Models">
+
+    <Grid Padding="24" RowDefinitions="Auto,Auto,*,Auto" RowSpacing="16">
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+            <TextBlock Text="Reminders" Style="{ThemeResource TitleTextBlockStyle}" VerticalAlignment="Center" />
+            <Button x:Name="NewButton" Content="New reminder" Style="{ThemeResource AccentButtonStyle}"
+                    Click="NewButton_Click" Margin="16,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Spacing="8">
+            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                <TextBox x:Name="SearchBox" PlaceholderText="Search titles, tags, categories" TextChanged="Filter_Changed" />
+                <ComboBox Grid.Column="1" x:Name="FilterCombo" SelectedIndex="0" SelectionChanged="Sort_Changed">
+                    <ComboBoxItem Content="All" /><ComboBoxItem Content="Enabled" /><ComboBoxItem Content="Disabled" />
+                    <ComboBoxItem Content="High priority" /><ComboBoxItem Content="Medication" />
+                </ComboBox>
+                <ComboBox Grid.Column="2" x:Name="SortCombo" SelectedIndex="0" SelectionChanged="Sort_Changed">
+                    <ComboBoxItem Content="Next due" /><ComboBoxItem Content="Title" /><ComboBoxItem Content="Priority" />
+                </ComboBox>
+            </Grid>
+            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Select all" Click="SelectAll_Click" />
+                    <Button Content="Enable selected" Click="EnableSelected_Click" />
+                    <Button Content="Disable selected" Click="DisableSelected_Click" />
+                    <Button Content="Edit selected" Click="BulkEdit_Click" />
+                    <Button Content="Delete selected" Click="DeleteSelected_Click" />
+                    <Button Content="Undo delete" Click="Undo_Click" />
+                    <Button Content="From template" Click="FromTemplate_Click" />
+                    <Button Content="Save template" Click="SaveTemplate_Click" />
+                </StackPanel>
+            </ScrollViewer>
+        </StackPanel>
+        <Grid Grid.Row="2">
+            <ListView x:Name="RemindersList" SelectionMode="Multiple" IsItemClickEnabled="False">
+                <ListView.ItemContainerStyle>
+                    <Style TargetType="ListViewItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                        <Setter Property="Padding" Value="4" />
+                    </Style>
+                </ListView.ItemContainerStyle>
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Reminder">
+                        <Grid ColumnDefinitions="6,*,Auto,Auto" ColumnSpacing="16" Padding="8"
+                              CornerRadius="8" MinHeight="64">
+                            <Grid.ContextFlyout>
+                                <MenuFlyout>
+                                    <MenuFlyoutItem Text="Edit" Click="Edit_Click" Tag="{x:Bind}" />
+                                    <MenuFlyoutItem Text="Duplicate" Click="Duplicate_Click" Tag="{x:Bind}" />
+                                    <MenuFlyoutItem Text="Delete" Click="Delete_Click" Tag="{x:Bind}" />
+                                </MenuFlyout>
+                            </Grid.ContextFlyout>
+                            <Border Grid.Column="0" Width="6" CornerRadius="3" VerticalAlignment="Stretch"
+                                    Background="{Binding CategoryColor}" />
+
+                            <StackPanel Grid.Column="1" Spacing="2" VerticalAlignment="Center">
+                                <TextBlock Text="{x:Bind Title, Mode=OneWay}" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                                <TextBlock Text="{x:Bind Message, Mode=OneWay}" Opacity="0.8" TextTrimming="CharacterEllipsis" />
+                                <TextBlock Text="{x:Bind PriorityText}" Opacity="0.7" />
+                                <TextBlock Text="{x:Bind TagsText}" Opacity="0.7" />
+                                <StackPanel Orientation="Horizontal" Spacing="12">
+                                    <TextBlock Text="{x:Bind NextTriggerText, Mode=OneWay}"
+                                               Style="{ThemeResource CaptionTextBlockStyle}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                    <TextBlock Text="{x:Bind RecurrenceText, Mode=OneWay}" Style="{ThemeResource CaptionTextBlockStyle}" Opacity="0.7" />
+                                    <TextBlock Text="{x:Bind AdvanceText, Mode=OneWay}" Style="{ThemeResource CaptionTextBlockStyle}" Opacity="0.7" />
+                                    <TextBlock Text="{x:Bind CategoryName, Mode=OneWay}" Style="{ThemeResource CaptionTextBlockStyle}" Opacity="0.7" />
+                                </StackPanel>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+                                <ToolTipService.ToolTip>
+                                    <ToolTip Content="Enable / disable" />
+                                </ToolTipService.ToolTip>
+                                <ToggleSwitch IsOn="{x:Bind IsEnabled, Mode=OneWay}" Toggled="Enabled_Toggled"
+                                              Tag="{x:Bind}" OnContent="" OffContent="" />
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="3" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                <Button Content="Edit" Click="Edit_Click" Tag="{x:Bind}" />
+                                <Button Content="Copy" Click="Duplicate_Click" Tag="{x:Bind}" ToolTipService.ToolTip="Duplicate reminder" />
+                                <Button Content="Delete" Click="Delete_Click" Tag="{x:Bind}" />
+                            </StackPanel>
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+
+            <StackPanel x:Name="EmptyState" Spacing="8" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                <FontIcon Glyph="&#xE7C3;" FontSize="48" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                <TextBlock Text="No reminders yet" Style="{ThemeResource SubtitleTextBlockStyle}" HorizontalAlignment="Center" />
+                <TextBlock Text="Create your first reminder, alarm or countdown." Opacity="0.7" HorizontalAlignment="Center" />
+            </StackPanel>
+        </Grid>
+
+        <TextBlock Grid.Row="3" x:Name="StatusText" Style="{ThemeResource CaptionTextBlockStyle}" Opacity="0.6" TextWrapping="Wrap" />
+    </Grid>
+</Page>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CustomReminder.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:CustomReminder.Models">
+
+    <ScrollViewer Padding="24">
+        <StackPanel MaxWidth="720" Spacing="20">
+            <TextBlock Text="Settings" Style="{ThemeResource TitleTextBlockStyle}" />
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Appearance" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <ComboBox x:Name="ThemeCombo" Header="Theme" Width="280" HorizontalAlignment="Left"
+                          SelectionChanged="ThemeCombo_SelectionChanged">
+                    <ComboBoxItem Content="Use system setting" Tag="System" />
+                    <ComboBoxItem Content="Light" Tag="Light" />
+                    <ComboBoxItem Content="Dark" Tag="Dark" />
+                </ComboBox>
+                <TextBlock Text="Light, dark and system themes are available in the free edition." TextWrapping="Wrap" />
+                <Button Content="Custom app &amp; notification colours" Click="ColourStudio_Click" />
+
+                <InfoBar x:Name="AccentPremiumBar" Severity="Informational" IsOpen="False" IsClosable="False"
+                         Title="Custom app and notification colours are a Premium feature">
+                    <InfoBar.ActionButton>
+                        <Button Content="View Premium" Click="Premium_Click" />
+                    </InfoBar.ActionButton>
+                </InfoBar>
+
+                <Grid x:Name="AccentPanel" ColumnDefinitions="Auto,*" ColumnSpacing="20" Visibility="Collapsed">
+                    <StackPanel Grid.Column="0" Spacing="8" Width="280">
+                        <ComboBox x:Name="AccentCombo" Header="Accent colour" HorizontalAlignment="Stretch"
+                                  SelectionChanged="AccentCombo_SelectionChanged">
+                            <ComboBoxItem Content="Windows default" Tag="" />
+                            <ComboBoxItem Content="Blue" Tag="#FF0078D4" />
+                            <ComboBoxItem Content="Teal" Tag="#FF008272" />
+                            <ComboBoxItem Content="Green" Tag="#FF107C10" />
+                            <ComboBoxItem Content="Purple" Tag="#FF5C2D91" />
+                            <ComboBoxItem Content="Magenta" Tag="#FFB4009E" />
+                            <ComboBoxItem Content="Orange" Tag="#FFCA5010" />
+                            <ComboBoxItem Content="Red" Tag="#FFD13438" />
+                            <ComboBoxItem Content="Gold" Tag="#FFD08301" />
+                            <ComboBoxItem Content="Custom…" Tag="Custom" />
+                        </ComboBox>
+
+                        <StackPanel x:Name="CustomAccentPanel" Spacing="4" Visibility="Collapsed">
+                            <TextBlock Text="Custom colour" Style="{ThemeResource CaptionTextBlockStyle}" />
+                            <Slider x:Name="RedSlider" Header="Red" Minimum="0" Maximum="255"
+                                    ValueChanged="CustomColor_Changed" />
+                            <Slider x:Name="GreenSlider" Header="Green" Minimum="0" Maximum="255"
+                                    ValueChanged="CustomColor_Changed" />
+                            <Slider x:Name="BlueSlider" Header="Blue" Minimum="0" Maximum="255"
+                                    ValueChanged="CustomColor_Changed" />
+                            <TextBlock x:Name="AccentHexText" Style="{ThemeResource CaptionTextBlockStyle}" Opacity="0.7" />
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="1" Spacing="6" VerticalAlignment="Top" Margin="0,28,0,0">
+                        <Border x:Name="AccentPreview" Width="90" Height="60" CornerRadius="8" />
+                        <TextBlock Text="Preview" Style="{ThemeResource CaptionTextBlockStyle}" Opacity="0.6" />
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Alarms" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <TextBlock Text="Default alarm volume" Style="{ThemeResource CaptionTextBlockStyle}" />
+                <Grid ColumnDefinitions="*,60">
+                    <Slider x:Name="VolumeSlider" Minimum="0" Maximum="100" ValueChanged="Volume_Changed" />
+                    <TextBlock x:Name="VolumeText" Grid.Column="1" TextAlignment="Right" VerticalAlignment="Center" />
+                </Grid>
+                <NumberBox x:Name="SnoozeBox" Header="Default snooze duration (minutes)"
+                           Minimum="1" Maximum="1440" ValueChanged="Snooze_Changed" />
+                <NumberBox x:Name="GraceBox" Header="Mark non-persistent reminders missed after (minutes late)"
+                           Minimum="0" Maximum="10080" ValueChanged="Grace_Changed" />
+                <NumberBox x:Name="SoundLimitBox" Header="Stop alarm sound after (seconds, 15–60)"
+                           Minimum="15" Maximum="60" ValueChanged="SoundLimit_Changed" />
+                <ToggleSwitch x:Name="SoundFadeSwitch" Header="Fade sound out when the limit is reached"
+                              OnContent="On" OffContent="Off" Toggled="SoundFade_Toggled" />
+                <ToggleSwitch x:Name="MedicationModeSwitch" Header="Enable Medication Reminder Mode"
+                              OnContent="On" OffContent="Off" Toggled="MedicationMode_Toggled" />
+                <TextBlock Text="Medication dose tracking is off by default. Turn it on only if you take medication — existing medication reminders keep working either way."
+                           TextWrapping="Wrap" Opacity="0.7" Style="{ThemeResource CaptionTextBlockStyle}" />
+                <ToggleSwitch x:Name="ToastSwitch" Header="Send Windows toast notifications"
+                              OnContent="On" OffContent="Off" Toggled="Toast_Toggled" />
+                <Button Content="Desktop notification animations…" Click="AnimationSettings_Click" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Startup &amp; background" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <ToggleSwitch x:Name="StartupSwitch" Header="Start automatically with Windows"
+                              OnContent="On" OffContent="Off" Toggled="Startup_Toggled" />
+                <ToggleSwitch x:Name="TraySwitch" Header="Keep running in the system tray when the window is closed"
+                              OnContent="On" OffContent="Off" Toggled="Tray_Toggled" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Categories" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <Button Content="Add category or subcategory" Click="AddCategory_Click" />
+                <ListView x:Name="CategoriesList" MaxHeight="200" SelectionMode="None">
+                    <ListView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Category">
+                            <Grid ColumnDefinitions="16,*,Auto,Auto" ColumnSpacing="10" Padding="4">
+                                <Border Width="14" Height="14" CornerRadius="7" VerticalAlignment="Center"
+                                        Background="{Binding Color}" />
+                                <TextBlock Grid.Column="1" Text="{x:Bind DisplayName}" VerticalAlignment="Center" />
+                                <Button Grid.Column="2" Content="Edit" Click="EditCategory_Click" Tag="{x:Bind}" />
+                                <Button Grid.Column="3" Content="Delete" Click="DeleteCategory_Click" Tag="{x:Bind}" />
+                            </Grid>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Data &amp; backup" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <TextBlock x:Name="DataPathText" Opacity="0.6" TextWrapping="Wrap"
+                           Style="{ThemeResource CaptionTextBlockStyle}" />
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <Button Content="Back up now" Click="Backup_Click" />
+                    <Button Content="Export backup as…" Click="ExportBackup_Click" />
+                    <Button Content="Restore from backup…" Click="Restore_Click" />
+                    <Button Content="Open data folder" Click="OpenFolder_Click" />
+                </StackPanel>
+                <TextBlock x:Name="BackupStatus" Style="{ThemeResource CaptionTextBlockStyle}" Opacity="0.7" />
+            </StackPanel>
+
+            <StackPanel Spacing="4" Margin="0,12,0,0">
+                <TextBlock Text="About" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <TextBlock Text="Custom Reminder 1.1.0 — developed by Paul Swann" Opacity="0.7" />
+                <TextBlock Text="All data is stored locally. Works fully offline. No account required."
+                           Opacity="0.6" Style="{ThemeResource CaptionTextBlockStyle}" />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

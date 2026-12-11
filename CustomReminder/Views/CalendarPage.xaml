@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CustomReminder.Views.CalendarPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <Grid Padding="24" RowDefinitions="Auto,*" RowSpacing="16">
+        <StackPanel Orientation="Horizontal" Spacing="16">
+            <TextBlock Text="Calendar" Style="{ThemeResource TitleTextBlockStyle}" />
+            <Button Content="Add on selected day" Click="Add_Click" />
+        </StackPanel>
+
+        <Grid x:Name="CalendarLayout" Grid.Row="1" ColumnDefinitions="Auto,*" RowDefinitions="Auto,*" ColumnSpacing="24" RowSpacing="16" SizeChanged="Layout_SizeChanged">
+            <CalendarView x:Name="Calendar"
+                          SelectedDatesChanged="Calendar_SelectedDatesChanged"
+                          VerticalAlignment="Top" />
+
+            <StackPanel x:Name="DayPanel" Grid.Column="1" Spacing="8">
+                <TextBlock x:Name="SelectedDateText" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <ListView x:Name="DayList" SelectionMode="None" IsItemClickEnabled="True" ItemClick="Day_Click" MaxHeight="480">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal" Spacing="10" Padding="6" VerticalAlignment="Center">
+                                <Border Width="6" Height="28" CornerRadius="3" VerticalAlignment="Center">
+                                    <Border.Background>
+                                        <SolidColorBrush Color="{Binding Color}" />
+                                    </Border.Background>
+                                </Border>
+                                <TextBlock Text="{Binding Time}" Width="70" VerticalAlignment="Center" />
+                                <TextBlock Text="{Binding Title}" VerticalAlignment="Center"
+                                           Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                                <TextBlock Text="{Binding Detail}" VerticalAlignment="Center" Opacity="0.7" />
+                            </StackPanel>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Page>

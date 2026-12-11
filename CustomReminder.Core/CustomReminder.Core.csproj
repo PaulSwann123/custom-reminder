@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\CustomReminder\Models\*.cs" Link="Models\%(Filename)%(Extension)" />
+    <Compile Include="..\CustomReminder\Services\DatabaseService*.cs" Link="Storage\%(Filename)%(Extension)" />
+    <Compile Include="..\CustomReminder\Services\RecurrenceEngine.cs" Link="Scheduling\RecurrenceEngine.cs" />
+    <Compile Include="..\CustomReminder\Services\SettingsService.cs" Link="SettingsService.cs" />
+    <Compile Include="..\CustomReminder\Services\BackupService.cs" Link="BackupService.cs" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.16" />
+  </ItemGroup>
+</Project>

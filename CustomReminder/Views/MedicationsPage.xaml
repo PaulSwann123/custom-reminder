@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CustomReminder.Views.MedicationsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:models="using:CustomReminder.Models">
+
+    <Grid Padding="24" RowDefinitions="Auto,*,Auto,*" RowSpacing="16">
+        <TextBlock Text="Medications" Style="{ThemeResource TitleTextBlockStyle}" />
+
+        <StackPanel Grid.Row="1" Spacing="8">
+            <InfoBar x:Name="PremiumInfoBar" Severity="Informational" IsOpen="False" IsClosable="False"
+                     Title="Medication tracking is a Premium feature"
+                     Message="Upgrade to Premium to create medication reminders and track doses.">
+                <InfoBar.ActionButton>
+                    <Button Content="View Premium" Click="Premium_Click" />
+                </InfoBar.ActionButton>
+            </InfoBar>
+            <TextBlock Text="Medication reminders" Style="{ThemeResource SubtitleTextBlockStyle}" />
+            <Button Content="Add medication reminder" Click="NewMedication_Click" />
+            <ListView x:Name="MedList" SelectionMode="None" MaxHeight="240">
+                <ListView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Reminder">
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="14" Padding="6">
+                            <StackPanel Grid.Column="0" Spacing="4" VerticalAlignment="Center">
+                                <FontIcon Glyph="&#xE96E;" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                                <TextBlock Text="{x:Bind MedicationName, Mode=OneWay}"
+                                           Style="{ThemeResource BodyStrongTextBlockStyle}" VerticalAlignment="Center" />
+                                <TextBlock Text="{x:Bind MedicationDetail, Mode=OneWay}" Opacity="0.7" TextWrapping="Wrap" />
+                                <TextBlock Text="{x:Bind NextTriggerText, Mode=OneWay}" Opacity="0.7" VerticalAlignment="Center" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="Record dose" Click="LogTaken_Click" Tag="{x:Bind}" VerticalAlignment="Center" />
+                            <Button Grid.Column="2" Content="Edit" Click="Edit_Click" Tag="{x:Bind}" VerticalAlignment="Center" />
+                        </Grid>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <TextBlock x:Name="NoMedsText" Text="No medication reminders. Enable &quot;Medication reminder&quot; when editing a reminder."
+                       Opacity="0.6" Visibility="Collapsed" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="12">
+            <TextBlock Text="Dose tracking" Style="{ThemeResource SubtitleTextBlockStyle}" VerticalAlignment="Center" />
+            <TextBlock x:Name="AdherenceText" Opacity="0.7" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <ListView Grid.Row="3" x:Name="DoseList" SelectionMode="None">
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="170,*,140,100,170" ColumnSpacing="14" Padding="6">
+                        <TextBlock Grid.Column="0" Text="{Binding OccurrenceText}" Opacity="0.8" />
+                        <TextBlock Grid.Column="1" Text="{Binding MedicationName}" />
+                        <TextBlock Grid.Column="2" Text="{Binding Dosage}" Opacity="0.7" />
+                        <TextBlock Grid.Column="3" Text="{Binding Status}" FontWeight="SemiBold" />
+                        <TextBlock Grid.Column="4" Text="{Binding LoggedText}" Opacity="0.6" />
+                    </Grid>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+            <ListView.Header>
+                <Grid ColumnDefinitions="170,*,140,100,170" ColumnSpacing="14" Padding="6">
+                    <TextBlock Grid.Column="0" Text="Due" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="1" Text="Medication" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="2" Text="Dosage" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="3" Text="Status" FontWeight="SemiBold" />
+                    <TextBlock Grid.Column="4" Text="Logged at" FontWeight="SemiBold" />
+                </Grid>
+            </ListView.Header>
+        </ListView>
+    </Grid>
+</Page>

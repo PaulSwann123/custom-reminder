@@ -1,0 +1,31 @@
+Custom Reminder
+===============
+
+A reminders and alarms app for Windows: one-off and repeating alarms,
+custom sounds, spoken reminders, timers, calendar, statistics and more.
+
+What this installer does
+------------------------
+1. Trusts the developer certificate (CN=Paul Swann) so Windows accepts
+   the app package. This is why the installer asks for administrator
+   permission - it is required once per computer.
+2. Installs Custom Reminder as a proper Windows app. It appears in the
+   Start menu and in Settings > Apps like any other application.
+
+Requirements
+------------
+- Windows 10 version 1809 or newer (64-bit), or Windows 11
+- Nothing else - the app is fully self-contained
+
+Your data
+---------
+Reminders, settings, sounds and history are stored per Windows user.
+Upgrading to a newer version keeps all existing data.
+To remove the app later: Settings > Apps > Custom Reminder > Uninstall.
+
+Edition note
+------------
+The free edition includes up to 5 active reminders scheduled within 48
+hours. Premium (monthly or yearly subscription, via the Microsoft Store)
+unlocks unlimited reminders, repeat alarms, scheduling further ahead and
+every advanced feature.

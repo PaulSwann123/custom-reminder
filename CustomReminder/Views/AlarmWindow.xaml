@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="CustomReminder.Views.AlarmWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Custom Reminder — Alarm">
+
+    <Grid x:Name="RootGrid">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" x:Name="HeaderBar" Padding="24,20">
+            <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                <FontIcon x:Name="HeaderIcon" Glyph="&#xE7F4;" FontSize="28" Foreground="White" />
+                <TextBlock x:Name="KindText" Text="REMINDER" Foreground="White"
+                           Style="{ThemeResource BodyStrongTextBlockStyle}" />
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1" Padding="32" Spacing="14" VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="800">
+            <TextBlock x:Name="TimeText" Style="{ThemeResource DisplayTextBlockStyle}"
+                       HorizontalAlignment="Center" TextAlignment="Center" />
+            <TextBlock x:Name="TitleText" Style="{ThemeResource TitleLargeTextBlockStyle}"
+                       HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" />
+            <TextBlock x:Name="MessageText" Style="{ThemeResource BodyTextBlockStyle}"
+                       HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Opacity="0.8" />
+            <TextBlock x:Name="MedText" Style="{ThemeResource SubtitleTextBlockStyle}"
+                       HorizontalAlignment="Center" Visibility="Collapsed" />
+            <Button x:Name="SpeakButton" Content="🔊 Speak again" HorizontalAlignment="Center"
+                    Click="Speak_Click" Visibility="Collapsed" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Padding="24" Spacing="12" HorizontalAlignment="Center">
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                <TextBlock x:Name="SnoozeLabel" Text="Snooze for" VerticalAlignment="Center" Opacity="0.8" />
+                <ComboBox x:Name="SnoozeCombo" Width="140" SelectedIndex="2">
+                    <ComboBoxItem Content="1 minute" Tag="1" />
+                    <ComboBoxItem Content="5 minutes" Tag="5" />
+                    <ComboBoxItem Content="10 minutes" Tag="10" />
+                    <ComboBoxItem Content="15 minutes" Tag="15" />
+                    <ComboBoxItem Content="30 minutes" Tag="30" />
+                    <ComboBoxItem Content="1 hour" Tag="60" />
+                    <ComboBoxItem Content="2 hours" Tag="120" />
+                </ComboBox>
+                <NumberBox x:Name="SnoozeCustom" PlaceholderText="min" Minimum="1" Maximum="1440"
+                           Width="90" SpinButtonPlacementMode="Compact" />
+                <Button x:Name="SnoozeButton" Content="Snooze" Click="Snooze_Click" />
+            </StackPanel>
+
+            <StackPanel x:Name="DosePanel" Orientation="Horizontal" Spacing="10"
+                        HorizontalAlignment="Center" Visibility="Collapsed">
+                <Button x:Name="TakenButton" Content="✓ Dose taken" Style="{ThemeResource AccentButtonStyle}" Click="Taken_Click" />
+                <Button x:Name="SkippedButton" Content="Skip dose" Click="Skipped_Click" />
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+                <Button x:Name="StopSoundButton" Content="🔇 Stop sound" Click="StopSound_Click" />
+                <Button x:Name="DismissButton" Content="Dismiss" Style="{ThemeResource AccentButtonStyle}"
+                        MinWidth="200" Click="Dismiss_Click" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

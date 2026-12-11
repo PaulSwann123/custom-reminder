@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="CustomReminder.Views.PremiumPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <ScrollViewer Padding="24">
+        <StackPanel MaxWidth="760" Spacing="20">
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="Upgrade to Premium" Style="{ThemeResource TitleTextBlockStyle}" />
+                <TextBlock Text="A small monthly or yearly subscription. No ads, cancel anytime — including all future feature updates."
+                           Opacity="0.8" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <Border x:Name="OwnedBanner" Padding="16" CornerRadius="8" Visibility="Collapsed"
+                    Background="{ThemeResource CardBackgroundFillColorSecondaryBrush}"
+                    BorderBrush="{ThemeResource AccentStrokeColorDefaultBrush}" BorderThickness="1">
+                <StackPanel Orientation="Horizontal" Spacing="12">
+                    <FontIcon Glyph="&#xE73E;" FontSize="24" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                    <StackPanel>
+                        <TextBlock Text="You have Premium" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                        <TextBlock Text="Thank you! All features are unlocked on this device and any device signed in with your Microsoft account."
+                                   Opacity="0.7" TextWrapping="Wrap" />
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <Border Padding="4,0,0,0" CornerRadius="8" BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}"
+                    BorderThickness="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}">
+                <Grid x:Name="CompareGrid" Padding="16" ColumnSpacing="12" RowSpacing="10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="110" />
+                        <ColumnDefinition Width="110" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" /><RowDefinition Height="Auto" /><RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Feature" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                    <TextBlock Grid.Row="0" Grid.Column="1" Text="Free" HorizontalAlignment="Center" Style="{ThemeResource BodyStrongTextBlockStyle}" />
+                    <TextBlock Grid.Row="0" Grid.Column="2" Text="Premium" HorizontalAlignment="Center"
+                               Style="{ThemeResource BodyStrongTextBlockStyle}" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" />
+                </Grid>
+            </Border>
+
+            <StackPanel Spacing="10">
+                <StackPanel Orientation="Horizontal" Spacing="12" VerticalAlignment="Center">
+                    <Button x:Name="BuyYearlyButton" Style="{ThemeResource AccentButtonStyle}"
+                            Click="BuyYearly_Click" Padding="24,10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE735;" />
+                            <TextBlock x:Name="BuyYearlyButtonText" Text="Yearly — £10.99/year" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="BuyButton" Click="Buy_Click" Padding="24,10">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE735;" />
+                            <TextBlock x:Name="BuyButtonText" Text="Monthly — £1.99/month" />
+                        </StackPanel>
+                    </Button>
+                    <Button Content="Restore purchase" Click="Restore_Click" />
+                </StackPanel>
+                <TextBlock Text="Yearly saves you 54% compared to paying monthly. Subscription tied to your Microsoft account — manage or cancel anytime in your Microsoft account. Works offline once verified."
+                           Style="{ThemeResource CaptionTextBlockStyle}" Opacity="0.6" TextWrapping="Wrap" />
+                <TextBlock x:Name="StatusText" Style="{ThemeResource CaptionTextBlockStyle}"
+                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+                <TextBlock Text="Details" Style="{ThemeResource SubtitleTextBlockStyle}" />
+                <TextBlock TextWrapping="Wrap" Opacity="0.7" Style="{ThemeResource CaptionTextBlockStyle}"
+                    Text="Custom Reminder is free to download. Free users can create up to five active reminders within the next 48 hours, with standard notifications. A Premium subscription — monthly or yearly — unlocks unlimited reminders, recurring alarms, scheduling further ahead and every advanced feature. No advertisements. Your reminders, categories, history and settings are preserved when you subscribe — subscribing never deletes or resets data, and existing reminders keep working if you cancel. The licence is verified through the Microsoft Store and cached locally, so Premium features keep working offline, subject to Microsoft Store licensing requirements." />
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

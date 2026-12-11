@@ -1,0 +1,11 @@
+bin/
+obj/
+AppPackages/
+*.user
+*.log
+pub.log
+vs/
+artifacts/
+*.lnk
+installer/staging/
+installer/wizard-out/
