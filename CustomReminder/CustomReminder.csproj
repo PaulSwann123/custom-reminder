@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
@@ -22,7 +22,7 @@
     <Company>Paul Swann</Company>
     <Product>Custom Reminder</Product>
     <Description>Highly customisable reminders, alarms, countdowns and recurring notifications for Windows.</Description>
-    <Version>1.3.3</Version>
+    <Version>1.3.4</Version>
     <AssemblyVersion>1.3.3.0</AssemblyVersion>
     <FileVersion>1.3.3.0</FileVersion>
     <GenerateAppInstallerFile>False</GenerateAppInstallerFile>

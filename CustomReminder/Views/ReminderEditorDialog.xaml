@@ -148,11 +148,32 @@
                     <CheckBox x:Name="Adv10080" Content="1 week" Grid.Row="2" Grid.Column="2" />
                 </Grid>
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8" VerticalAlignment="Center">
-                    <NumberBox x:Name="AdvCustom" PlaceholderText="Custom minutes" Minimum="1" Maximum="525600"
-                               Header="Custom advance (minutes)" />
+                    <ComboBox x:Name="AdvPresetCombo" Header="Add another advance time" HorizontalAlignment="Stretch"
+                              PlaceholderText="Pick one — no typing">
+                        <ComboBoxItem Content="3 minutes" Tag="3" />
+                        <ComboBoxItem Content="4 minutes" Tag="4" />
+                        <ComboBoxItem Content="20 minutes" Tag="20" />
+                        <ComboBoxItem Content="25 minutes" Tag="25" />
+                        <ComboBoxItem Content="45 minutes" Tag="45" />
+                        <ComboBoxItem Content="1.5 hours" Tag="90" />
+                        <ComboBoxItem Content="3 hours" Tag="180" />
+                        <ComboBoxItem Content="4 hours" Tag="240" />
+                        <ComboBoxItem Content="5 hours" Tag="300" />
+                        <ComboBoxItem Content="6 hours" Tag="360" />
+                        <ComboBoxItem Content="8 hours" Tag="480" />
+                        <ComboBoxItem Content="10 hours" Tag="600" />
+                        <ComboBoxItem Content="12 hours" Tag="720" />
+                        <ComboBoxItem Content="18 hours" Tag="1080" />
+                        <ComboBoxItem Content="3 days" Tag="4320" />
+                        <ComboBoxItem Content="4 days" Tag="5760" />
+                        <ComboBoxItem Content="5 days" Tag="7200" />
+                        <ComboBoxItem Content="6 days" Tag="8640" />
+                        <ComboBoxItem Content="2 weeks" Tag="20160" />
+                    </ComboBox>
+                    <Button Grid.Column="1" x:Name="AdvAddButton" Content="Add" Click="AdvAdd_Click"
+                            VerticalAlignment="Bottom" Padding="16,6" />
                 </Grid>
-                <TextBox x:Name="ExtraAdvanceBox" Header="Additional advance times in minutes"
-                         PlaceholderText="45, 90, 180" />
+                <StackPanel x:Name="AdvCustomList" Spacing="6" />
             </StackPanel>
 
             <StackPanel x:Name="MedicationSection" Spacing="6" Margin="0,8,0,0">

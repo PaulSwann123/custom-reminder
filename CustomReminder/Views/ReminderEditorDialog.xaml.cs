@@ -71,8 +71,10 @@ public sealed partial class ReminderEditorDialog : ContentDialog
         foreach (var cb in new[] { Adv5, Adv10, Adv15, Adv30, Adv60, Adv120, Adv1440, Adv2880, Adv10080 })
             cb.IsEnabled = false;
         Adv5.IsEnabled = true;
-        AdvCustom.IsEnabled = false;
-        ExtraAdvanceBox.IsEnabled = false;
+        AdvPresetCombo.IsEnabled = false;
+        AdvAddButton.IsEnabled = false;
+        foreach (var row in AdvCustomList.Children.OfType<Grid>())
+            if (row.Children.Last() is Button rm) rm.IsEnabled = false;
         FadeCheck.IsEnabled = false;
         RefillPicker.IsEnabled = false;
         var hadDailyTimes = _editing?.Options.DailyTimes.Count > 0;
@@ -131,6 +133,55 @@ public sealed partial class ReminderEditorDialog : ContentDialog
         row.Children.Add(remove);
         remove.Click += (_, _) => DailyTimesList.Children.Remove(row);
         DailyTimesList.Children.Add(row);
+    }
+
+    private void AdvAdd_Click(object sender, RoutedEventArgs e)
+    {
+        if (AdvPresetCombo.SelectedItem is not ComboBoxItem item) return;
+        if (!int.TryParse(item.Tag?.ToString(), out var minutes)) return;
+        if (AdvCustomList.Children.OfType<Grid>().Any(row => row.Tag is int m && m == minutes))
+        {
+            AdvPresetCombo.SelectedIndex = -1;
+            return;
+        }
+        AddAdvanceRow(minutes);
+        AdvPresetCombo.SelectedIndex = -1;
+    }
+
+    private static string DescribeMinutes(int minutes)
+    {
+        if (minutes < 60) return $"{minutes} minute{(minutes == 1 ? "" : "s")}";
+        if (minutes < 1440)
+        {
+            var h = minutes / 60.0;
+            return $"{h:0.#} hour{(h == 1 ? "" : "s")}";
+        }
+        if (minutes < 10080)
+        {
+            var d = minutes / 1440.0;
+            return $"{d:0.#} day{(d == 1 ? "" : "s")}";
+        }
+        var w = minutes / 10080.0;
+        return $"{w:0.#} week{(w == 1 ? "" : "s")}";
+    }
+
+    private void AddAdvanceRow(int minutes)
+    {
+        if (AdvCustomList.Children.Count >= 10) return;
+        var label = new TextBlock
+        {
+            Text = $"{DescribeMinutes(minutes)} before",
+            VerticalAlignment = VerticalAlignment.Center
+        };
+        var remove = new Button { Content = "✕", VerticalAlignment = VerticalAlignment.Center, Padding = new Thickness(10, 6, 10, 6) };
+        var row = new Grid { ColumnSpacing = 8, Tag = minutes };
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        row.Children.Add(label);
+        Grid.SetColumn(remove, 1);
+        row.Children.Add(remove);
+        remove.Click += (_, _) => AdvCustomList.Children.Remove(row);
+        AdvCustomList.Children.Add(row);
     }
 
     private void LoadCategories()
@@ -195,7 +246,8 @@ public sealed partial class ReminderEditorDialog : ContentDialog
         UpdateDailyTimesVisibility();
         TimeZoneCombo.SelectedItem = TimeZoneCombo.Items.Cast<ZoneOption>().FirstOrDefault(z => z.Id == r.Options.TimeZoneId);
         if (r.Options.RefillDate is { } refill) RefillPicker.Date = new DateTimeOffset(refill);
-        ExtraAdvanceBox.Text = string.Join(", ", r.AdvanceMinutes.Except(new[] { 5, 10, 15, 30, 60, 120, 1440, 2880, 10080 }));
+        foreach (var minutes in r.AdvanceMinutes.Except(new[] { 5, 10, 15, 30, 60, 120, 1440, 2880, 10080 }))
+            AddAdvanceRow(minutes);
 
         if (r.CategoryId is int cid)
         {
@@ -323,13 +375,8 @@ public sealed partial class ReminderEditorDialog : ContentDialog
         if (Adv1440.IsChecked == true) advances.Add(1440);
         if (Adv2880.IsChecked == true) advances.Add(2880);
         if (Adv10080.IsChecked == true) advances.Add(10080);
-        if (!double.IsNaN(AdvCustom.Value) && AdvCustom.Value >= 1)
-            advances.Add((int)AdvCustom.Value);
-        foreach (var part in ExtraAdvanceBox.Text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
-        {
-            if (!int.TryParse(part, out var minutes)) throw new ArgumentException("Advance times must be minutes separated by commas.");
-            advances.Add(minutes);
-        }
+        foreach (var row in AdvCustomList.Children.OfType<Grid>())
+            if (row.Tag is int customMinutes) advances.Add(customMinutes);
 
         var date = DatePicker.Date?.Date ?? DateTime.Now.Date;
         var start = date + TimePicker.Time;
