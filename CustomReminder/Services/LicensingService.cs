@@ -28,6 +28,9 @@ public class LicensingService
     /// <summary>How long the offline cache stays valid without Store re-verification.</summary>
     private static readonly TimeSpan CacheLifetime = TimeSpan.FromDays(31);
 
+    /// <summary>Master switch for Store licence verification. False = fully free app, zero Store contact.</summary>
+    public const bool StoreVerificationEnabled = false;
+
     public static bool IsPremiumToken(string? token) =>
         token == MonthlyOfferToken || token == YearlyOfferToken;
 
@@ -97,9 +100,15 @@ public class LicensingService
         Changed?.Invoke();
     }
 
-    /// <summary>Refresh licence state from the Store; keeps cached value on failure/offline.</summary>
+    /// <summary>
+    /// The app is fully free — no Store contact, ever. Licensing verification
+    /// is disabled so the app never prompts for or depends on any account or
+    /// login. The dormant implementation below is retained for re-enabling
+    /// monetisation later.
+    /// </summary>
     public async Task<bool> RefreshAsync()
     {
+        if (!StoreVerificationEnabled) return IsPremium;
         if (!App.HasPackageIdentity) return IsPremium;
         try
         {
