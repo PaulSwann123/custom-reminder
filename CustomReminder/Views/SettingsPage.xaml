@@ -17,7 +17,7 @@
                     <ComboBoxItem Content="Light" Tag="Light" />
                     <ComboBoxItem Content="Dark" Tag="Dark" />
                 </ComboBox>
-                <TextBlock Text="Light, dark and system themes are available in the free edition." TextWrapping="Wrap" />
+                <TextBlock Text="Light, dark and system themes are included." TextWrapping="Wrap" />
                 <Button Content="Custom app &amp; notification colours" Click="ColourStudio_Click" />
 
                 <InfoBar x:Name="AccentPremiumBar" Severity="Informational" IsOpen="False" IsClosable="False"

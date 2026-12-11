@@ -16,7 +16,7 @@ public sealed class NotificationColourEditor : StackPanel
     {
         Spacing = 10;
         var colours = AppearanceService.Notification(reminder);
-        _enabled = new() { Header = "Custom colours for this reminder · Premium", IsOn = reminder?.Options.Colours.Enabled == true, IsEnabled = App.Licensing.IsPremium };
+        _enabled = new() { Header = "Custom colours for this reminder", IsOn = reminder?.Options.Colours.Enabled == true, IsEnabled = App.Licensing.IsPremium };
         _background = new("Notification background", colours.Background);
         _text = new("Notification text", colours.Text);
         _accent = new("Highlight and buttons", colours.Accent);

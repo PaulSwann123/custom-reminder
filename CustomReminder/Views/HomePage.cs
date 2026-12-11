@@ -62,7 +62,7 @@ public sealed class HomePage : Page, IRefreshable
         var order = Ui.Premium() ? App.Settings.Get("DashboardOrder", string.Join(",", DefaultWidgets)).Split(',') : DefaultWidgets;
         _cards.ItemsSource = new ObservableCollection<DashboardCard>(order.Where(details.ContainsKey).Distinct().Select(k => details[k]));
         _cards.CanDragItems = _cards.CanReorderItems = _cards.AllowDrop = Ui.Premium();
-        _edition.Text = App.Licensing.IsDevelopmentPreview ? "Premium development preview" : Ui.Premium() ? "Premium · everything unlocked" : "Free edition · five active reminders";
+        _edition.Text = "Free forever · everything unlocked";
     }
 
     private async Task Customise()
@@ -83,10 +83,10 @@ public sealed class HomePage : Page, IRefreshable
     {
         var steps = new[]
         {
-            ("Welcome to Custom Reminder", "Start with a title and time. Add a repeat schedule, category and priority when you need them. Free includes five active reminders, tasks, notes and basic timers."),
+            ("Welcome to Custom Reminder", "Start with a title and time. Add a repeat schedule, category and priority when you need them. Everything is free — unlimited reminders, tasks, notes and timers."),
             ("Keep reminders running", "Close to tray keeps the scheduler active. Fully exiting stops alerts. Enable automatic startup in Settings to recover pending and missed reminders after signing in. Windows cannot display alarms while powered off."),
-            ("Organise your day", "Use the workspace for tasks and checklists. Premium adds daily routines, habits, sticky notes and Pomodoro sessions. Your work saves locally."),
-            ("Make it yours", "Light, dark and system themes are free. Premium adds accents, fonts, spacing, dashboard layouts, templates, backups and weekly statistics. Ctrl+N creates a reminder; Ctrl+K searches everything; Ctrl+L locks the app when a password is set.")
+            ("Organise your day", "Use the workspace for tasks, checklists, daily routines, habits, sticky notes and Pomodoro sessions. Your work saves locally."),
+            ("Make it yours", "Light, dark and system themes, accents, fonts, spacing, dashboard layouts, templates, backups and weekly statistics. Ctrl+N creates a reminder; Ctrl+K searches everything; Ctrl+L locks the app when a password is set.")
         };
         foreach (var (title, text) in steps)
         {

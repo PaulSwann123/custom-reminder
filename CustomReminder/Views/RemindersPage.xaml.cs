@@ -41,9 +41,7 @@ public sealed partial class RemindersPage : Page, IRefreshable
             foreach (var r in items.Where(r => selected.Contains(r.Id))) RemindersList.SelectedItems.Add(r);
             EmptyState.Visibility = items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             var enabled = items.Count(r => r.IsEnabled);
-            StatusText.Text = App.Licensing.IsPremium
-                ? $"{items.Count} reminder(s) — {enabled} enabled — Premium"
-                : $"{items.Count} reminder(s) — {enabled}/{Services.LicensingService.FreeReminderLimit} active (free)";
+            StatusText.Text = $"{items.Count} reminder(s) — {enabled} enabled";
         }
         finally { _refreshing = false; }
     }
