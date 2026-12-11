@@ -64,8 +64,9 @@
             </NavigationView.MenuItems>
 
             <NavigationView.FooterMenuItems>
-                <!-- App is fully free: no upgrade entry point. The Premium page
-                     and licensing infrastructure remain dormant in code. -->
+                <NavigationViewItem x:Name="DonateNavItem" Content="Support the app" Tag="donate">
+                    <NavigationViewItem.Icon><FontIcon Glyph="&#xEB52;" Foreground="#FFE8112D" /></NavigationViewItem.Icon>
+                </NavigationViewItem>
                 <NavigationViewItem x:Name="PremiumNavItem" Content="Premium" Tag="premium" Visibility="Collapsed">
                     <NavigationViewItem.Icon><FontIcon Glyph="&#xE735;" Foreground="#FFD08301" /></NavigationViewItem.Icon>
                 </NavigationViewItem>

@@ -210,9 +210,24 @@ public sealed partial class MainWindow : Window
             StickyNoteWindow.ShowNote(item);
     }
 
+    private NavigationViewItem? _lastContentItem;
+    private bool _revertingNav;
+
     private void NavView_SelectionChanged(NavigationView sender, NavigationViewSelectionChangedEventArgs args)
     {
-        var tag = (args.SelectedItem as NavigationViewItem)?.Tag as string;
+        if (_revertingNav) { _revertingNav = false; return; }
+        var item = args.SelectedItem as NavigationViewItem;
+        var tag = item?.Tag as string;
+        if (tag == "donate")
+        {
+            // Free app, optional support: open Ko-fi in the browser and keep
+            // the current page selected instead of navigating anywhere.
+            _ = Windows.System.Launcher.LaunchUriAsync(new Uri("https://ko-fi.com/paul_swann"));
+            _revertingNav = true;
+            NavView.SelectedItem = _lastContentItem;
+            return;
+        }
+        _lastContentItem = item;
         Type page = tag switch
         {
             "home" => typeof(HomePage),

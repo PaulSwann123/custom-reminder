@@ -63,6 +63,10 @@ medication tracking, routines, habits, sticky notes, Pomodoro, templates,
 extensive personalisation, weekly statistics and backup/restore. No ads, no
 subscriptions, no feature gates.
 
+If the app is useful to you, you can support its development with an optional
+donation at [ko-fi.com/paul_swann](https://ko-fi.com/paul_swann) — the app is
+free either way and donations unlock nothing extra.
+
 (The Microsoft Store subscription infrastructure remains in the codebase but is
 dormant — `LicensingService.IsPremium` is hardwired to `true`.)
 
