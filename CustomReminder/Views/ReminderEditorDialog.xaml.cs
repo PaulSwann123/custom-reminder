@@ -75,7 +75,9 @@ public sealed partial class ReminderEditorDialog : ContentDialog
         ExtraAdvanceBox.IsEnabled = false;
         FadeCheck.IsEnabled = false;
         RefillPicker.IsEnabled = false;
-        DailyTimesBox.IsEnabled = false;
+        var hadDailyTimes = _editing?.Options.DailyTimes.Count > 0;
+        MultiTimesCheck.IsEnabled = hadDailyTimes;
+        AddTimeButton.IsEnabled = hadDailyTimes;
 
         // Recurring alarms are Premium-only. Existing recurring reminders keep
         // their schedule editable; new free reminders cannot repeat.
@@ -93,6 +95,42 @@ public sealed partial class ReminderEditorDialog : ContentDialog
     {
         this.Hide();
         App.MainWindowInstance?.NavigateTo("premium");
+    }
+
+    private void MultiTimes_Changed(object sender, RoutedEventArgs e) => UpdateDailyTimesVisibility();
+
+    private void UpdateDailyTimesVisibility()
+    {
+        DailyTimesPanel.Visibility = MultiTimesCheck.IsChecked == true ? Visibility.Visible : Visibility.Collapsed;
+        if (MultiTimesCheck.IsChecked == true && DailyTimesList.Children.Count == 0)
+        {
+            AddTimeRow(new TimeSpan(8, 0, 0));
+            AddTimeRow(new TimeSpan(20, 0, 0));
+        }
+    }
+
+    private void AddTime_Click(object sender, RoutedEventArgs e) => AddTimeRow(null);
+
+    /// <summary>Add a scroll-pickable time row (up to 8) with its own remove button.</summary>
+    private void AddTimeRow(TimeSpan? initial)
+    {
+        if (DailyTimesList.Children.Count >= 8) return;
+        var picker = new TimePicker
+        {
+            Time = initial ?? new TimeSpan(12, 0, 0),
+            ClockIdentifier = "24HourClock",
+            Header = $"Time {DailyTimesList.Children.Count + 1}",
+            HorizontalAlignment = HorizontalAlignment.Stretch
+        };
+        var remove = new Button { Content = "✕", VerticalAlignment = VerticalAlignment.Bottom, Padding = new Thickness(10, 6, 10, 6) };
+        var row = new Grid { ColumnSpacing = 8 };
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+        row.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+        row.Children.Add(picker);
+        Grid.SetColumn(remove, 1);
+        row.Children.Add(remove);
+        remove.Click += (_, _) => DailyTimesList.Children.Remove(row);
+        DailyTimesList.Children.Add(row);
     }
 
     private void LoadCategories()
@@ -152,7 +190,9 @@ public sealed partial class ReminderEditorDialog : ContentDialog
         SilentCheck.IsChecked = r.Options.Silent;
         FadeCheck.IsChecked = r.Options.GradualVolume;
         PopupCheck.IsChecked = r.Options.DesktopPopup;
-        DailyTimesBox.Text = string.Join(", ", r.Options.DailyTimes.Select(t => t.ToString(@"hh\:mm")));
+        MultiTimesCheck.IsChecked = r.Options.DailyTimes.Count > 0;
+        foreach (var t in r.Options.DailyTimes) AddTimeRow(t);
+        UpdateDailyTimesVisibility();
         TimeZoneCombo.SelectedItem = TimeZoneCombo.Items.Cast<ZoneOption>().FirstOrDefault(z => z.Id == r.Options.TimeZoneId);
         if (r.Options.RefillDate is { } refill) RefillPicker.Date = new DateTimeOffset(refill);
         ExtraAdvanceBox.Text = string.Join(", ", r.AdvanceMinutes.Except(new[] { 5, 10, 15, 30, 60, 120, 1440, 2880, 10080 }));
@@ -340,11 +380,11 @@ public sealed partial class ReminderEditorDialog : ContentDialog
         r.Options.TimeZoneId = (TimeZoneCombo.SelectedItem as ZoneOption)?.Id ?? "";
         r.Options.RefillDate = RefillPicker.Date?.Date;
         r.Options.DailyTimes.Clear();
-        foreach (var part in DailyTimesBox.Text.Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries))
+        if (MultiTimesCheck.IsChecked == true)
         {
-            if (!TimeSpan.TryParseExact(part, @"hh\:mm", System.Globalization.CultureInfo.InvariantCulture, out var time))
-                throw new ArgumentException("Daily times must use HH:mm, for example 08:00, 20:00.");
-            r.Options.DailyTimes.Add(time);
+            foreach (var row in DailyTimesList.Children.OfType<Grid>())
+                if (row.Children.FirstOrDefault() is TimePicker picker)
+                    r.Options.DailyTimes.Add(picker.Time);
         }
         r.Options.DailyTimes = r.Options.DailyTimes.Distinct().Order().ToList();
         r.Options.Colours = App.Licensing.IsPremium ? _notificationColours.Read() : _editing?.Options.Colours ?? new();

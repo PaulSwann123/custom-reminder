@@ -44,12 +44,18 @@
             <TextBox x:Name="TagsBox" Header="Tags (comma separated)" PlaceholderText="work, planning" />
 
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
-                <CalendarDatePicker x:Name="DatePicker" Header="Date" />
-                <TimePicker Grid.Column="1" x:Name="TimePicker" Header="Time" ClockIdentifier="24HourClock" />
+                <CalendarDatePicker x:Name="DatePicker" Header="Date" HorizontalAlignment="Stretch" />
+                <TimePicker Grid.Column="1" x:Name="TimePicker" Header="Time" ClockIdentifier="24HourClock" HorizontalAlignment="Stretch" />
             </Grid>
             <ComboBox x:Name="TimeZoneCombo" Header="Time zone" DisplayMemberPath="DisplayName" HorizontalAlignment="Stretch" />
-            <TextBox x:Name="DailyTimesBox" Header="Multiple daily times (Daily or Weekly)"
-                     PlaceholderText="08:00, 13:00, 20:00" />
+            <CheckBox x:Name="MultiTimesCheck" Content="Multiple times a day (with Daily or Weekly repeats)"
+                      Checked="MultiTimes_Changed" Unchecked="MultiTimes_Changed" />
+            <StackPanel x:Name="DailyTimesPanel" Visibility="Collapsed" Spacing="8">
+                <TextBlock Text="Times of day — tap to pick, no typing needed" Style="{ThemeResource CaptionTextBlockStyle}" Opacity="0.7" />
+                <StackPanel x:Name="DailyTimesList" Spacing="8" />
+                <Button x:Name="AddTimeButton" Content="+ Add another time" Click="AddTime_Click"
+                        HorizontalAlignment="Left" Padding="14,6" />
+            </StackPanel>
 
             <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                 <ComboBox x:Name="RecurrenceCombo" Header="Repeats" HorizontalAlignment="Stretch"
@@ -83,13 +89,13 @@
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                     <CheckBox x:Name="EndDateCheck" Content="Ends on" VerticalAlignment="Bottom" Padding="0,0,0,8"
                               Checked="EndCheck_Changed" Unchecked="EndCheck_Changed" />
-                    <CalendarDatePicker Grid.Column="1" x:Name="EndDatePicker" Header="End date" IsEnabled="False" />
+                    <CalendarDatePicker Grid.Column="1" x:Name="EndDatePicker" Header="End date" IsEnabled="False" HorizontalAlignment="Stretch" />
                 </Grid>
                 <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
                     <CheckBox x:Name="MaxOccCheck" Content="Limit count" VerticalAlignment="Bottom" Padding="0,0,0,8"
                               Checked="MaxOccCheck_Changed" Unchecked="MaxOccCheck_Changed" />
                     <NumberBox Grid.Column="1" x:Name="MaxOccBox" Header="Max occurrences" Minimum="1" Maximum="100000"
-                               Value="10" IsEnabled="False" />
+                               Value="10" IsEnabled="False" HorizontalAlignment="Stretch" />
                 </Grid>
             </StackPanel>
 
