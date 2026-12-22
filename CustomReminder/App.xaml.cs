@@ -1,4 +1,4 @@
-using CustomReminder.Models;
+﻿using CustomReminder.Models;
 using CustomReminder.Services;
 using CustomReminder.Views;
 using Microsoft.UI.Xaml;
@@ -7,7 +7,6 @@ namespace CustomReminder;
 
 public partial class App : Application
 {
-    private static Mutex? _singleInstance;
     private static EventWaitHandle? _showRequest;
     private static RegisteredWaitHandle? _showRegistration;
 
@@ -85,14 +84,7 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        _singleInstance = new Mutex(true, "Local\\CustomReminder.PaulSwann", out var createdNew);
-        if (!createdNew)
-        {
-            try { using var request = EventWaitHandle.OpenExisting("Local\\CustomReminder.Show"); request.Set(); }
-            catch (WaitHandleCannotBeOpenedException) { }
-            Environment.Exit(0);
-            return;
-        }
+        // Single-instance ownership is decided in Program.Main before the XAML runtime starts.
         _showRequest = new EventWaitHandle(false, EventResetMode.AutoReset, "Local\\CustomReminder.Show");
 
         var dataFolder = HasPackageIdentity ? Path.Combine(Windows.Storage.ApplicationData.Current.LocalFolder.Path, "Data") : null;
@@ -119,7 +111,10 @@ public partial class App : Application
         Notifications.Initialize();
         ApplyAccentColor();
 
-        ShowMainWindow();
+        // Background startup (Windows sign-in): create the window but never
+        // activate it — activating-then-hiding flashed the window on screen.
+        if (Environment.GetCommandLineArgs().Contains("--background")) EnsureMainWindow();
+        else ShowMainWindow();
         _showRegistration = ThreadPool.RegisterWaitForSingleObject(_showRequest, (_, _) =>
             MainWindowInstance?.DispatcherQueue.TryEnqueue(() => MainWindowInstance?.BringToFront()), null, Timeout.Infinite, false);
         Licensing.Changed += () => MainWindowInstance?.DispatcherQueue.TryEnqueue(() => {
@@ -132,7 +127,6 @@ public partial class App : Application
         _licenseRefreshTimer.Tick += (_, _) => RequestLicenseRefresh(force: true);
         _licenseRefreshTimer.Start();
         Scheduler.Start();
-        if (Environment.GetCommandLineArgs().Contains("--background")) MainWindowInstance?.AppWindow.Hide();
 #if DEBUG
         if (Environment.GetCommandLineArgs().Contains("--test-toast"))
             Microsoft.UI.Dispatching.DispatcherQueue.GetForCurrentThread().TryEnqueue(Microsoft.UI.Dispatching.DispatcherQueuePriority.Low, () =>
@@ -154,34 +148,44 @@ public partial class App : Application
         _ = Licensing.RefreshAsync();
     }
 
+    private void EnsureMainWindow()
+    {
+        if (MainWindowInstance is not null) return;
+        MainWindowInstance = new MainWindow();
+        MainWindowInstance.Closed += (_, _) =>
+        {
+            MainWindowInstance = null;
+            if (!IsShuttingDown && !Settings.CloseToTray) ShutdownApp();
+        };
+        // When the user returns to the app (e.g. right after subscribing
+        // on the Store website), re-verify so Premium appears promptly.
+        MainWindowInstance.Activated += (_, _) => RequestLicenseRefresh();
+    }
+
     private void ShowMainWindow()
     {
-        if (MainWindowInstance is null)
-        {
-            MainWindowInstance = new MainWindow();
-            MainWindowInstance.Closed += (_, _) =>
-            {
-                MainWindowInstance = null;
-                if (!Settings.CloseToTray) ShutdownApp();
-            };
-            // When the user returns to the app (e.g. right after subscribing
-            // on the Store website), re-verify so Premium appears promptly.
-            MainWindowInstance.Activated += (_, _) => RequestLicenseRefresh();
-        }
-        MainWindowInstance.Activate();
+        EnsureMainWindow();
+        MainWindowInstance!.Activate();
         MainWindowInstance.BringToFront();
     }
 
+    public static bool IsShuttingDown { get; private set; }
+
     public void ShutdownApp()
     {
+        if (IsShuttingDown) return;
+        IsShuttingDown = true;
         _showRegistration?.Unregister(null);
         _showRequest?.Dispose();
+        // Close windows before disposing services so UI teardown never
+        // touches a disposed database or settings object.
+        try { CloseAuxiliaryWindows(); } catch { }
+        try { MainWindowInstance?.Close(); } catch { }
         Focus.Dispose();
         Notifications.Uninitialize();
         Scheduler.Dispose();
         Audio.Dispose();
         Database.Dispose();
-        MainWindowInstance?.Close();
         Environment.Exit(0);
     }
 

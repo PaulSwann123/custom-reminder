@@ -1,4 +1,4 @@
-; Custom Reminder — Inno Setup install wizard
+﻿; Custom Reminder — Inno Setup install wizard
 ; Compiled by installer\Build-SetupWizard.ps1 which passes /DAppVersion and /DMsixFile.
 
 #ifndef AppVersion
@@ -46,4 +46,4 @@ Source: "install-app.ps1"; DestDir: "{tmp}"; Flags: deleteafterinstall
 
 [Run]
 Filename: "powershell.exe"; Parameters: "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File ""{tmp}\install-app.ps1"""; Flags: runhidden waituntilterminated; StatusMsg: "Installing Custom Reminder..."
-Filename: "explorer.exe"; Parameters: "shell:AppsFolder\PaulSwann.CustomReminder_qsr14w0a1v6sp!App"; Description: "Launch Custom Reminder now"; Flags: postinstall nowait skipifsilent unchecked runasoriginaluser
+Filename: "explorer.exe"; Parameters: "shell:AppsFolder\PaulSwann.CustomReminder_qsr14w0a1v6sp!App"; Description: "Launch Custom Reminder now"; Flags: postinstall nowait skipifsilent runasoriginaluser

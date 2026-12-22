@@ -73,7 +73,9 @@ public sealed partial class MainWindow : Window
 
     private void AppWindow_Closing(AppWindow sender, AppWindowClosingEventArgs args)
     {
-        if (App.Settings.CloseToTray)
+        // During ShutdownApp the close must not be cancelled — otherwise the
+        // window stays alive hidden while services are already disposed.
+        if (!App.IsShuttingDown && App.Settings.CloseToTray)
         {
             args.Cancel = true;
             sender.Hide();

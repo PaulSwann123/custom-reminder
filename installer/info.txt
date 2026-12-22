@@ -1,4 +1,4 @@
-Custom Reminder
+﻿Custom Reminder
 ===============
 
 A reminders and alarms app for Windows: one-off and repeating alarms,
@@ -23,9 +23,8 @@ Reminders, settings, sounds and history are stored per Windows user.
 Upgrading to a newer version keeps all existing data.
 To remove the app later: Settings > Apps > Custom Reminder > Uninstall.
 
-Edition note
-------------
-The free edition includes up to 5 active reminders scheduled within 48
-hours. Premium (monthly or yearly subscription, via the Microsoft Store)
-unlocks unlimited reminders, repeat alarms, scheduling further ahead and
-every advanced feature.
+Editions and data
+----------------
+Custom Reminder keeps your reminders, sounds and settings when upgrading.
+Uninstalling the app from Settings > Apps removes the program; your personal
+data can be cleared from inside the app before uninstalling if you wish.
